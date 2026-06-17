@@ -26,6 +26,34 @@ describe('secret scanning', () => {
     expect(findings.map((finding) => finding.kind)).toEqual(['github_token', 'openai_token', 'aws_access_key_id']);
   });
 
+  it('classifies Anthropic tokens distinctly from OpenAI tokens', () => {
+    const findings = scanTextForSecrets({
+      path: 'src/config.ts',
+      text: `const anthropic = "${'sk-ant-api03-'}${'a'.repeat(40)}";`,
+    });
+
+    expect(findings.map((finding) => finding.kind)).toEqual(['anthropic_token']);
+  });
+
+  it('flags additional provider token formats', () => {
+    const findings = scanTextForSecrets({
+      path: 'src/config.ts',
+      text: [
+        `const gitlab = "${'glpat-'}${'a'.repeat(20)}";`,
+        `const slack = "${'xoxb-'}${'1'.repeat(24)}";`,
+        `const google = "${'AIza'}${'a'.repeat(35)}";`,
+        `const stripe = "${'sk_live_'}${'a'.repeat(24)}";`,
+      ].join('\n'),
+    });
+
+    expect(findings.map((finding) => finding.kind)).toEqual([
+      'gitlab_token',
+      'slack_token',
+      'google_api_key',
+      'stripe_secret_key',
+    ]);
+  });
+
   it('flags high-entropy env assignments in env files', () => {
     const findings = scanTextForSecrets({
       path: '.env',

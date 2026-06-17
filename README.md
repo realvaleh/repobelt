@@ -42,9 +42,13 @@ It is a **seatbelt**, not an autopilot.
 - Suspicious secrets:
   - private key blocks
   - GitHub tokens
+  - GitLab personal access tokens
   - OpenAI-style tokens
   - Anthropic-style tokens
   - AWS access key IDs
+  - Slack tokens
+  - Google API keys
+  - Stripe secret keys
   - high-entropy `.env` assignments
 - CODEOWNERS reviewer hints from `.github/CODEOWNERS`, `CODEOWNERS`, or `docs/CODEOWNERS`, including all matched rules in JSON and Markdown reports
 - CODEOWNERS diagnostics for owner-less rules, unsupported `[`/`]` or `!` patterns, and duplicate patterns that override earlier owner routing
