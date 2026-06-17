@@ -1,9 +1,13 @@
 export type SecretKind =
   | 'private_key'
   | 'github_token'
+  | 'gitlab_token'
   | 'openai_token'
   | 'aws_access_key_id'
   | 'anthropic_token'
+  | 'slack_token'
+  | 'google_api_key'
+  | 'stripe_secret_key'
   | 'high_entropy_env_value';
 
 export interface SecretScanInput {
@@ -36,19 +40,41 @@ const SECRET_PATTERNS: SecretPattern[] = [
     regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{30,}\b/,
   },
   {
-    kind: 'openai_token',
-    matchedPattern: 'OpenAI token',
-    regex: /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}\b/,
+    kind: 'gitlab_token',
+    matchedPattern: 'GitLab token',
+    regex: /\bglpat-[A-Za-z0-9_-]{20,}\b/,
   },
+  // Anthropic tokens must be checked before the broader OpenAI pattern, which
+  // would otherwise also match the `sk-ant-...` prefix and misclassify them.
   {
     kind: 'anthropic_token',
     matchedPattern: 'Anthropic token',
     regex: /\bsk-ant-[A-Za-z0-9_-]{32,}\b/,
   },
   {
+    kind: 'openai_token',
+    matchedPattern: 'OpenAI token',
+    regex: /\bsk-(?:proj-)?[A-Za-z0-9_-]{32,}\b/,
+  },
+  {
     kind: 'aws_access_key_id',
     matchedPattern: 'AWS access key id',
     regex: /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/,
+  },
+  {
+    kind: 'slack_token',
+    matchedPattern: 'Slack token',
+    regex: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/,
+  },
+  {
+    kind: 'google_api_key',
+    matchedPattern: 'Google API key',
+    regex: /\bAIza[A-Za-z0-9_-]{35}\b/,
+  },
+  {
+    kind: 'stripe_secret_key',
+    matchedPattern: 'Stripe secret key',
+    regex: /\b(?:sk|rk)_live_[A-Za-z0-9]{20,}\b/,
   },
 ];
 

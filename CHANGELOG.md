@@ -4,6 +4,16 @@ All notable changes to RepoBelt will be documented in this file.
 
 RepoBelt follows semantic versioning before `1.0.0` with the usual early-preview caveat: minor versions may still include breaking policy or CLI changes while the project is stabilizing.
 
+## [Unreleased]
+
+### Added
+
+- Secret scanning for GitLab personal access tokens (`glpat-`), Slack tokens (`xoxb-`/`xoxp-`/...), Google API keys (`AIza...`), and Stripe live secret keys (`sk_live_`/`rk_live_`).
+
+### Fixed
+
+- Anthropic tokens (`sk-ant-...`) are no longer misclassified as `openai_token`; the more specific Anthropic pattern is now evaluated before the broader OpenAI one.
+
 ## [0.1.1] - 2026-05-15
 
 ### Added
